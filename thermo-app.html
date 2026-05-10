@@ -1,835 +1,1184 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#0f172a">
-    <title>Thermo App — Froid Alimentaire</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow-x: hidden;
-        }
-
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #0f172a;
-            color: #e2e8f0;
-            padding: 12px;
-            font-size: 16px;
-            line-height: 1.5;
-        }
-
-        h1 {
-            color: #38bdf8;
-            text-align: center;
-            font-size: clamp(20px, 6vw, 28px);
-            margin-bottom: 4px;
-            word-break: break-word;
-        }
-
-        h2 {
-            color: #7dd3fc;
-            border-bottom: 2px solid #1e40af;
-            padding-bottom: 8px;
-            margin: 16px 0 12px;
-            font-size: clamp(16px, 5vw, 22px);
-        }
-
-        h3 {
-            color: #38bdf8;
-            margin: 12px 0 8px;
-            font-size: clamp(14px, 4vw, 18px);
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 16px;
-            font-size: clamp(12px, 3.5vw, 14px);
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .card {
-            background: #1e293b;
-            border-radius: 12px;
-            padding: clamp(12px, 4vw, 20px);
-            margin: 12px 0;
-            border: 1px solid #334155;
-            overflow: hidden;
-        }
-
-        .grid2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: clamp(8px, 3vw, 16px);
-        }
-
-        @media (max-width: 768px) {
-            .grid2 {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            body {
-                padding: 8px;
-            }
-
-            .card {
-                padding: 12px;
-            }
-        }
-
-        .input-group {
-            margin: 10px 0;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: clamp(12px, 3vw, 13px);
-            color: #94a3b8;
-            margin-bottom: 4px;
-            font-weight: 500;
-        }
-
-        .input-group input,
-        .input-group select {
-            width: 100%;
-            padding: 10px 12px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 6px;
-            color: #e2e8f0;
-            font-size: 14px;
-            font-family: inherit;
-        }
-
-        .input-group input:focus,
-        .input-group select:focus {
-            outline: none;
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
-        }
-
-        .input-group input::placeholder {
-            color: #475569;
-        }
-
-        .btn {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: clamp(10px, 2.5vw, 11px) clamp(16px, 3vw, 24px);
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: clamp(13px, 3.5vw, 15px);
-            margin: 6px;
-            transition: background 0.2s, transform 0.1s;
-            min-height: 44px;
-            min-width: 44px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn:hover {
-            background: #1d4ed8;
-        }
-
-        .btn-green {
-            background: #16a34a;
-        }
-
-        .btn-green:hover {
-            background: #15803d;
-        }
-
-        .btn-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            justify-content: center;
-            margin-top: 12px;
-        }
-
-        .result-box {
-            background: #0f172a;
-            border-radius: 8px;
-            padding: clamp(10px, 3vw, 14px);
-            margin: 8px 0;
-            border-left: 4px solid #38bdf8;
-        }
-
-        .result-value {
-            font-size: clamp(16px, 4vw, 20px);
-            font-weight: bold;
-            color: #38bdf8;
-            word-break: break-word;
-        }
-
-        .result-label {
-            font-size: clamp(11px, 2.5vw, 12px);
-            color: #94a3b8;
-            margin-top: 2px;
-        }
-
-        .formula-box {
-            background: #1a1a2e;
-            border: 1px solid #3730a3;
-            border-radius: 8px;
-            padding: clamp(10px, 3vw, 12px);
-            margin: 10px 0;
-            font-family: 'Courier New', monospace;
-            font-size: clamp(12px, 2.5vw, 13px);
-            color: #a5b4fc;
-            white-space: pre-wrap;
-            word-break: break-word;
-            overflow-x: auto;
-        }
-
-        .hl {
-            color: #fbbf24;
-            font-weight: bold;
-        }
-
-        .step {
-            background: #1e293b;
-            border-left: 4px solid #10b981;
-            padding: clamp(10px, 3vw, 12px);
-            margin: 8px 0;
-            border-radius: 0 8px 8px 0;
-            font-size: clamp(13px, 3vw, 14px);
-        }
-
-        .error-msg {
-            color: #f87171;
-            background: #450a0a;
-            padding: 10px;
-            border-radius: 6px;
-            margin: 8px 0;
-            font-size: clamp(12px, 3vw, 14px);
-        }
-
-        .tabs {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .tab-btn {
-            padding: clamp(8px, 2vw, 9px) clamp(10px, 2.5vw, 16px);
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            background: #1e293b;
-            color: #94a3b8;
-            font-size: clamp(12px, 3vw, 14px);
-            transition: all 0.2s;
-            min-height: 40px;
-            min-width: auto;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            white-space: nowrap;
-        }
-
-        .tab-btn:active {
-            transform: scale(0.95);
-        }
-
-        .tab-btn.active {
-            background: #2563eb;
-            color: white;
-        }
-
-        .tab-pane {
-            display: none;
-            animation: fadeIn 0.3s ease-in;
-        }
-
-        .tab-pane.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        .phase-box {
-            margin: 8px 0;
-            padding: clamp(8px, 2.5vw, 10px) clamp(10px, 2.5vw, 14px);
-            border-radius: 8px;
-            font-size: clamp(12px, 3vw, 14px);
-        }
-
-        .p1 {
-            background: #1e3a5f;
-        }
-
-        .p2 {
-            background: #1a3a1a;
-        }
-
-        .p3 {
-            background: #3a1a00;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0;
-            font-size: clamp(11px, 2.5vw, 13px);
-            display: block;
-            overflow-x: auto;
-        }
-
-        th {
-            background: #1e3a5f;
-            color: #7dd3fc;
-            padding: clamp(8px, 2vw, 9px) clamp(8px, 2vw, 10px);
-            text-align: left;
-            font-weight: 600;
-        }
-
-        td {
-            padding: clamp(6px, 2vw, 8px) clamp(8px, 2vw, 10px);
-            border-bottom: 1px solid #1e293b;
-        }
-
-        tr:hover td {
-            background: #1e293b;
-        }
-
-        .s-card {
-            background: #0f172a;
-            border-radius: 10px;
-            padding: clamp(12px, 3vw, 16px);
-            border: 2px solid #334155;
-        }
-
-        .s1-border {
-            border-color: #38bdf8;
-        }
-
-        .s2-border {
-            border-color: #f59e0b;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: clamp(10px, 2.5vw, 12px);
-            font-weight: bold;
-            margin-left: 8px;
-        }
-
-        .badge-up {
-            background: #450a0a;
-            color: #fca5a5;
-        }
-
-        .badge-down {
-            background: #14532d;
-            color: #bbf7d0;
-        }
-
-        .badge-eq {
-            background: #1e3a5f;
-            color: #bfdbfe;
-        }
-
-        /* Mobile-specific optimizations */
-        @media (max-width: 480px) {
-            body {
-                padding: 6px;
-                font-size: 15px;
-            }
-
-            .card {
-                padding: 10px;
-                margin: 8px 0;
-            }
-
-            .tabs {
-                gap: 4px;
-                margin-bottom: 12px;
-            }
-
-            .btn {
-                margin: 4px;
-                padding: 8px 12px;
-                font-size: 12px;
-            }
-
-            .grid2 {
-                gap: 8px;
-            }
-
-            table {
-                font-size: 11px;
-            }
-
-            th, td {
-                padding: 6px 4px;
-            }
-
-            .result-box {
-                padding: 8px;
-                margin: 6px 0;
-            }
-        }
-
-        /* Landscape mode adjustments */
-        @media (max-height: 500px) {
-            body {
-                padding: 4px;
-            }
-
-            .card {
-                margin: 4px 0;
-                padding: 8px;
-            }
-
-            h1 {
-                margin-bottom: 2px;
-            }
-
-            h2 {
-                margin: 8px 0 6px;
-            }
-        }
-
-        /* Print styles */
-        @media print {
-            body {
-                background: white;
-                color: black;
-            }
-
-            .tabs, .btn-container {
-                display: none;
-            }
-
-            .tab-pane {
-                display: block !important;
-            }
-        }
-
-        /* Accessibility */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        /* Dark mode support (respects system preference) */
-        @media (prefers-color-scheme: light) {
-            body {
-                background: #f5f5f5;
-                color: #1f2937;
-            }
-
-            h1, h2, h3 {
-                color: #0369a1;
-            }
-
-            .card {
-                background: #ffffff;
-                border-color: #e5e7eb;
-            }
-
-            .input-group input,
-            .input-group select {
-                background: #ffffff;
-                border-color: #d1d5db;
-                color: #1f2937;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0e1a">
+<title>ThermoFroid Pro — Froid Alimentaire Maroc</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #0f1629;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border-active: rgba(56,189,248,0.5);
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --accent3: #34d399;
+  --accent4: #f59e0b;
+  --accent5: #f87171;
+  --text: #e2e8f0;
+  --text-muted: #64748b;
+  --text-soft: #94a3b8;
+  --glow: 0 0 30px rgba(56,189,248,0.15);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(56,189,248,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(129,140,248,0.05) 0%, transparent 50%);
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  background: rgba(10,14,26,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 15px rgba(56,189,248,0.3);
+}
+.logo-text h1 {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.logo-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.header-badge {
+  background: rgba(56,189,248,0.1);
+  border: 1px solid rgba(56,189,248,0.3);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ===== CONTAINER ===== */
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+
+/* ===== TABS ===== */
+.tabs-wrapper {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.tab-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.tab-btn:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));
+  color: var(--accent);
+  border: 1px solid rgba(56,189,248,0.3);
+  box-shadow: 0 2px 10px rgba(56,189,248,0.1);
+}
+.tab-pane { display: none; animation: fadeSlide 0.3s ease; }
+.tab-pane.active { display: block; }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: rgba(56,189,248,0.2); }
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.ci-blue { background: rgba(56,189,248,0.15); }
+.ci-purple { background: rgba(129,140,248,0.15); }
+.ci-green { background: rgba(52,211,153,0.15); }
+.ci-orange { background: rgba(245,158,11,0.15); }
+.ci-red { background: rgba(248,113,113,0.15); }
+.card-title { font-size: 16px; font-weight: 600; color: var(--text); }
+.card-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ===== GRID ===== */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 768px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; gap: 12px; }
+  .container { padding: 16px 12px; }
+  .card { padding: 16px; }
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ===== INPUTS ===== */
+.input-group { margin-bottom: 14px; }
+.input-group label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.2s;
+  -webkit-appearance: none;
+}
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(56,189,248,0.05);
+  box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+}
+.input-group select option { background: #0f1629; }
+.input-group input::placeholder { color: var(--text-muted); }
+
+/* ===== FOOD SELECTOR ===== */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.food-card {
+  background: rgba(255,255,255,0.04);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.food-card:hover {
+  background: rgba(56,189,248,0.08);
+  border-color: rgba(56,189,248,0.3);
+  transform: translateY(-2px);
+}
+.food-card.selected {
+  background: rgba(56,189,248,0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 15px rgba(56,189,248,0.2);
+}
+.food-card .emoji { font-size: 26px; display: block; margin-bottom: 6px; }
+.food-card .fname { font-size: 11px; font-weight: 500; color: var(--text-soft); }
+.food-card.selected .fname { color: var(--accent); }
+
+/* ===== ELECTRICITY TARIFF ===== */
+.tariff-selector {
+  background: rgba(245,158,11,0.05);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.tariff-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent4);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tariff-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+.tariff-option {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.tariff-option:hover { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.3); }
+.tariff-option.selected {
+  background: rgba(245,158,11,0.12);
+  border-color: var(--accent4);
+}
+.tariff-option .t-name { font-size: 11px; font-weight: 600; color: var(--accent4); }
+.tariff-option .t-price { font-size: 15px; font-weight: 700; color: var(--text); }
+.tariff-option .t-desc { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+/* ===== TOGGLE ===== */
+.toggle-group {
+  display: flex;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.toggle-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.toggle-btn.active {
+  background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));
+  color: var(--accent);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+  min-height: 44px;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn:hover::after { opacity: 1; }
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  box-shadow: 0 4px 15px rgba(37,99,235,0.3);
+}
+.btn-success {
+  background: linear-gradient(135deg, #059669, #0891b2);
+  color: white;
+  box-shadow: 0 4px 15px rgba(5,150,105,0.3);
+}
+.btn-warning {
+  background: linear-gradient(135deg, #d97706, #dc2626);
+  color: white;
+}
+.btn-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* ===== RESULTS ===== */
+.result-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.result-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 2px 0 0 2px;
+}
+.rb-blue::before { background: var(--accent); }
+.rb-green::before { background: var(--accent3); }
+.rb-purple::before { background: var(--accent2); }
+.rb-orange::before { background: var(--accent4); }
+.rb-red::before { background: var(--accent5); }
+.result-box.highlight {
+  background: rgba(56,189,248,0.08);
+  border-color: rgba(56,189,248,0.3);
+  box-shadow: var(--glow);
+}
+.result-value {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.result-unit { font-size: 13px; font-weight: 400; opacity: 0.7; }
+.result-label { font-size: 12px; color: var(--text-soft); margin-top: 4px; }
+
+/* ===== STEP ===== */
+.step {
+  background: rgba(255,255,255,0.03);
+  border-left: 3px solid var(--accent3);
+  padding: 12px 16px;
+  margin: 8px 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.step:hover { background: rgba(255,255,255,0.05); }
+.hl { color: var(--accent4); font-weight: 700; }
+
+/* ===== PHASE BOXES ===== */
+.phase-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin: 6px 0;
+  border: 1px solid transparent;
+}
+.p1 { background: rgba(56,189,248,0.08); border-color: rgba(56,189,248,0.2); }
+.p2 { background: rgba(52,211,153,0.08); border-color: rgba(52,211,153,0.2); }
+.p3 { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.2); }
+
+/* ===== INFO BOX ===== */
+.info-box {
+  background: rgba(56,189,248,0.05);
+  border: 1px solid rgba(56,189,248,0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-soft);
+  margin: 10px 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.info-box span:first-child { font-size: 16px; flex-shrink: 0; }
+
+/* ===== ERROR ===== */
+.error-msg {
+  background: rgba(248,113,113,0.1);
+  border: 1px solid rgba(248,113,113,0.3);
+  color: #fca5a5;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+/* ===== SUCCESS BANNER ===== */
+.success-banner {
+  background: linear-gradient(135deg, rgba(52,211,153,0.1), rgba(56,189,248,0.1));
+  border: 1px solid rgba(52,211,153,0.3);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  animation: fadeSlide 0.4s ease;
+}
+.success-banner.show { display: flex; }
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  display: block;
+  overflow-x: auto;
+}
+th {
+  background: rgba(56,189,248,0.1);
+  color: var(--accent);
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-soft);
+}
+tr:hover td { background: rgba(255,255,255,0.03); color: var(--text); }
+
+/* ===== FORMULA ===== */
+.formula-box {
+  background: #0a0e1a;
+  border: 1px solid rgba(129,140,248,0.2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #a5b4fc;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+/* ===== SCENARIOS ===== */
+.scenario-card {
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 2px solid var(--border);
+  transition: all 0.2s;
+}
+.s1-border { border-color: rgba(56,189,248,0.4); }
+.s2-border { border-color: rgba(245,158,11,0.4); }
+
+/* ===== BADGE ===== */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-up { background: rgba(248,113,113,0.15); color: #fca5a5; border: 1px solid rgba(248,113,113,0.3); }
+.badge-down { background: rgba(52,211,153,0.15); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.3); }
+.badge-eq { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
+
+/* ===== FOOD INFO STRIP ===== */
+.food-info-strip {
+  background: rgba(52,211,153,0.06);
+  border: 1px solid rgba(52,211,153,0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--text-soft);
+  display: none;
+}
+.food-info-strip.show { display: flex; }
+.food-info-strip .fi-emoji { font-size: 28px; }
+.food-info-strip .fi-name { font-size: 15px; font-weight: 600; color: var(--accent3); }
+.food-info-strip .fi-props { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+.food-info-strip .fi-prop { font-size: 12px; }
+.food-info-strip .fi-prop span { color: var(--text); font-weight: 600; }
+
+/* ===== PROGRESS ===== */
+.progress-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 4px; height: 6px; margin: 8px 0; overflow: hidden; }
+.progress-bar { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.pb-blue { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+.pb-green { background: linear-gradient(90deg, #34d399, #38bdf8); }
+.pb-orange { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .tabs-wrapper { padding: 4px; gap: 2px; }
+  .tab-btn { font-size: 11px; padding: 8px 8px; }
+  .food-grid { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); }
+  .tariff-options { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>❄️ Application de Thermodynamique</h1>
-        <p class="subtitle">Refroidissement &amp; Congélation d'un Produit Alimentaire — Application 5</p>
 
-        <div class="tabs">
-            <button class="tab-btn active" onclick="showTab('intro', this)">📚 Intro</button>
-            <button class="tab-btn" onclick="showTab('calcul', this)">🧮 Calcul</button>
-            <button class="tab-btn" onclick="showTab('equations', this)">📐 Équations</button>
-            <button class="tab-btn" onclick="showTab('scenarios', this)">🔄 Scénarios</button>
-            <button class="tab-btn" onclick="showTab('sensibilite', this)">📊 Sensibilité</button>
-        </div>
+<!-- HEADER -->
+<header class="app-header">
+  <div class="app-logo">
+    <div class="logo-icon">❄️</div>
+    <div class="logo-text">
+      <h1>ThermoFroid Pro</h1>
+      <p>Froid Alimentaire — Maroc</p>
+    </div>
+  </div>
+  <div class="header-badge">🇲🇦 Tarifs ONEE</div>
+</header>
 
-        <!-- INTRO -->
-        <div id="pane-intro" class="tab-pane active">
-            <div class="card">
-                <h2>📚 Comprendre la Thermodynamique du Froid</h2>
-                <div class="grid2">
-                    <div>
-                        <h3>Qu'est-ce qu'on calcule ?</h3>
-                        <div class="step"><strong>1. Chaleur sensible</strong><br>Énergie retirée pour baisser T <em>sans</em> changement d'état.<br><span class="hl">Q = m × Cp × ΔT</span></div>
-                        <div class="step" style="border-color:#a78bfa"><strong>2. Chaleur latente</strong><br>Énergie retirée lors du changement d'état liquide→solide à T constante.<br><span class="hl">Q = m × Lf</span></div>
-                        <div class="step" style="border-color:#f59e0b"><strong>3. COP — Coeff. de Performance</strong><br>Ratio entre l'énergie frigorifique utile et l'énergie électrique.<br><span class="hl">COP = Q_froid / W_élec</span></div>
-                    </div>
-                    <div>
-                        <h3>Les 3 phases de la congélation</h3>
-                        <div class="phase-box p1">🌡️ <strong>Phase 1</strong> : Refroidissement de Ti → Tc (liquide)<br><small style="color:#94a3b8">Q₁ = m × Cp_avant × (Ti − Tc)</small></div>
-                        <div class="phase-box p2">🧊 <strong>Phase 2</strong> : Solidification à Tc (changement d'état)<br><small style="color:#94a3b8">Q₂ = m × Lf</small></div>
-                        <div class="phase-box p3">❄️ <strong>Phase 3</strong> : Refroidissement de Tc → Tf (solide)<br><small style="color:#94a3b8">Q₃ = m × Cp_après × (Tc − Tf)</small></div>
-                        <p style="color:#64748b;font-size:12px;margin-top:10px">Sans congélation → Phase 1 seulement.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="container">
 
-        <!-- CALCUL -->
-        <div id="pane-calcul" class="tab-pane">
-            <div class="card">
-                <h2>🧮 Données d'Entrée</h2>
-                <div class="grid2">
-                    <div>
-                        <h3>Produit</h3>
-                        <div class="input-group"><label>Type d'opération</label>
-                            <select id="type_op" onchange="toggleCongel()">
-                                <option value="refroid">Refroidissement simple</option>
-                                <option value="congel">Congélation complète</option>
-                            </select>
-                        </div>
-                        <div class="input-group"><label>Masse du produit (kg)</label><input type="number" id="masse" value="500" min="1"></div>
-                        <div class="input-group"><label>Température initiale Ti (°C)</label><input type="number" id="Ti" value="20"></div>
-                        <div class="input-group"><label>Température finale Tf (°C)</label><input type="number" id="Tf" value="4"></div>
-                        <div id="congel_params" style="display: none;">
-                            <div class="input-group"><label>Température de congélation Tc (°C)</label><input type="number" id="Tc" value="-1.5" step="0.1"></div>
-                            <div class="input-group"><label>Chaleur latente Lf (kJ/kg)</label><input type="number" id="Lf" value="334"></div>
-                            <div class="input-group"><label>Cp après congélation (kJ/kg·°C)</label><input type="number" id="Cp_ap" value="1.9" step="0.1"></div>
-                        </div>
-                    </div>
-                    <div>
-                        <h3>Système Frigorifique &amp; Économie</h3>
-                        <div class="input-group"><label>Cp avant congélation (kJ/kg·°C)</label><input type="number" id="Cp_av" value="3.8" step="0.1"></div>
-                        <div class="input-group"><label>COP de la machine</label><input type="number" id="COP" value="2.5" step="0.1"></div>
-                        <div class="input-group"><label>Durée de l'opération (h)</label><input type="number" id="duree" value="8" step="0.5"></div>
-                        <div class="input-group"><label>Prix électricité (DH/kWh)</label><input type="number" id="prix" value="1.20" step="0.01"></div>
-                        <div class="input-group"><label>Opérations par jour</label><input type="number" id="nb_ops" value="2" min="1"></div>
-                        <div class="input-group"><label>Jours de fonctionnement/an</label><input type="number" id="jours" value="300" min="1"></div>
-                    </div>
-                </div>
-                <div class="btn-container">
-                    <button class="btn btn-green" onclick="exempleDefaut()">📋 Exemple</button>
-                    <button class="btn" onclick="calculer()">⚡ Calculer</button>
-                </div>
-                <div id="err_msg"></div>
-            </div>
-            <div id="bloc_resultats" style="display: block;">
-                <div class="card">
-                    <h2>📊 Détail du Calcul</h2>
-                    <div id="etapes"><div class="step">📌 <strong>Refroidissement simple</strong><br>Q = 100 × 3.8 × (20 − 4) = <span class="hl">6080.0 kJ</span></div><div class="step" style="border-color:#38bdf8">⚡ P_froid = 1.689 kWh ÷ 8 h = <span class="hl">0.211 kW</span></div><div class="step" style="border-color:#f59e0b">🔌 E_élec = 1.689 ÷ COP 2.5 = <span class="hl">0.676 kWh</span></div></div>
-                </div>
-                <div class="card">
-                    <h2>📌 Résultats Principaux</h2>
-                    <div class="grid2" id="res_grid"><div class="result-box" style="border-left-color:#38bdf8"><div class="result-value" style="color:#38bdf8">6.080 <small style="font-size:13px">MJ</small></div><div class="result-label">Chaleur totale extraite</div></div><div class="result-box" style="border-left-color:#38bdf8"><div class="result-value" style="color:#38bdf8">1.689 <small style="font-size:13px">kWh</small></div><div class="result-label">Chaleur totale extraite</div></div><div class="result-box" style="border-left-color:#10b981"><div class="result-value" style="color:#10b981">0.211 <small style="font-size:13px">kW</small></div><div class="result-label">Puissance frigorifique utile</div></div><div class="result-box" style="border-left-color:#a78bfa"><div class="result-value" style="color:#a78bfa">0.084 <small style="font-size:13px">kW</small></div><div class="result-label">Puissance électrique absorbée</div></div><div class="result-box" style="border-left-color:#f59e0b"><div class="result-value" style="color:#f59e0b">0.676 <small style="font-size:13px">kWh</small></div><div class="result-label">Énergie électrique / opération</div></div><div class="result-box" style="border-left-color:#fb923c"><div class="result-value" style="color:#fb923c">0.0608 <small style="font-size:13px">MJ/kg</small></div><div class="result-label">Chaleur spécifique / kg</div></div></div>
-                </div>
-                <div class="card">
-                    <h2>💰 Coûts Énergétiques</h2>
-                    <div class="grid2" id="cout_grid"><div class="result-box" style="border-left-color:#f59e0b"><div class="result-value" style="color:#f59e0b">0.81 <small style="font-size:13px">DH</small></div><div class="result-label">Coût / opération</div></div><div class="result-box" style="border-left-color:#f59e0b"><div class="result-value" style="color:#f59e0b">0.0081 <small style="font-size:13px">DH/kg</small></div><div class="result-label">Coût / kg de produit</div></div><div class="result-box" style="border-left-color:#ef4444"><div class="result-value" style="color:#ef4444">1.62 <small style="font-size:13px">DH/jour</small></div><div class="result-label">Coût journalier (×2)</div></div><div class="result-box" style="border-left-color:#ef4444"><div class="result-value" style="color:#ef4444">41 <small style="font-size:13px">DH/mois</small></div><div class="result-label">Coût mensuel estimé</div></div><div class="result-box" style="border-left-color:#dc2626"><div class="result-value" style="color:#dc2626">486 <small style="font-size:13px">DH/an</small></div><div class="result-label">Coût annuel (300 jours)</div></div><div class="result-box" style="border-left-color:#10b981"><div class="result-value" style="color:#10b981">2.5 <small style="font-size:13px"></small></div><div class="result-label">COP machine</div></div></div>
-                </div>
-            </div>
-        </div>
+  <!-- TABS -->
+  <div class="tabs-wrapper">
+    <button class="tab-btn active" onclick="showTab('calcul',this)">⚡ Calcul</button>
+    <button class="tab-btn" onclick="showTab('intro',this)">📚 Guide</button>
+    <button class="tab-btn" onclick="showTab('equations',this)">📐 Formules</button>
+    <button class="tab-btn" onclick="showTab('scenarios',this)">🔄 Scénarios</button>
+    <button class="tab-btn" onclick="showTab('sensibilite',this)">📊 Sensibilité</button>
+  </div>
 
-        <!-- EQUATIONS -->
-        <div id="pane-equations" class="tab-pane">
-            <div class="card">
-                <h2>📐 Équations Utilisées</h2>
-                <h3>1. Chaleur sensible</h3>
-                <div class="formula-box">Q_sensible = m × Cp × |ΔT|
+  <!-- ===== CALCUL ===== -->
+  <div id="pane-calcul" class="tab-pane active">
 
-m   = masse du produit          [kg]
-Cp  = chaleur massique          [kJ/(kg·°C)]
-ΔT  = différence de température [°C]</div>
-                <h3>2. Chaleur latente (changement d'état)</h3>
-                <div class="formula-box">Q_latente = m × Lf
-
-Lf  = chaleur latente de congélation [kJ/kg]
-Eau pure : Lf = 334 kJ/kg
-Aliments : Lf = fw × 334 kJ/kg  (fw = fraction d'eau)</div>
-                <h3>3. Congélation complète — 3 phases</h3>
-                <div class="formula-box">Q_totale = Q₁ + Q₂ + Q₃
-
-Q₁ = m × Cp_avant  × (Ti − Tc)   → refroidissement liquide
-Q₂ = m × Lf                       → solidification à Tc
-Q₃ = m × Cp_après  × (Tc − Tf)   → refroidissement solide</div>
-                <h3>4. Puissance frigorifique utile</h3>
-                <div class="formula-box">P_froid [kW] = Q_totale [kJ] / (durée [h] × 3600)
-
-Conversion : 1 kWh = 3 600 kJ</div>
-                <h3>5. COP et énergie électrique</h3>
-                <div class="formula-box">COP = Q_froid / W_électrique
-
-→  W_élec = Q_froid / COP
-
-COP réel industriel ≈ 2 à 4
-COP idéal (Carnot) = Tf_abs / (Tc_source − Tf_abs)</div>
-                <h3>6. Coûts</h3>
-                <div class="formula-box">Coût/opération  = (Q_total_kWh / COP) × Prix [DH/kWh]
-Coût journalier = Coût/op × nb_ops/jour
-Coût annuel     = Coût journalier × jours/an
-Coût/kg         = Coût/opération / masse</div>
-            </div>
-        </div>
-
-        <!-- SCENARIOS -->
-        <div id="pane-scenarios" class="tab-pane">
-            <div class="card">
-                <h2>🔄 Comparaison de 2 Scénarios</h2>
-                <p style="color:#94a3b8;margin-bottom:16px">500 kg de filets de poulet — Refroidissement (+4°C) vs Congélation (−20°C)</p>
-                <div style="text-align:center"><button class="btn" onclick="comparerScenarios()">🔄 Lancer la comparaison</button></div>
-                <div id="scen_result" style="margin-top:16px"></div>
-            </div>
-        </div>
-
-        <!-- SENSIBILITE -->
-        <div id="pane-sensibilite" class="tab-pane">
-            <div class="card">
-                <h2>📊 Analyse de Sensibilité</h2>
-                <p style="color:#94a3b8;margin-bottom:16px">Impact du COP et du prix de l'énergie sur le coût annuel (500 kg poulet, congélation à −20°C)</p>
-                <div style="text-align:center"><button class="btn" onclick="analyserSens()">📊 Analyser</button></div>
-                <div id="sens_result" style="margin-top:16px"></div>
-            </div>
-        </div>
-
+    <!-- TYPE D'OPERATION -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ci-blue">🌡️</div>
+        <div><div class="card-title">Type d'opération</div><div class="card-subtitle">Choisissez le mode de traitement</div></div>
+      </div>
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btn_refroid" onclick="setOp('refroid')">❄️ Refroidissement simple</button>
+        <button class="toggle-btn" id="btn_congel" onclick="setOp('congel')">🧊 Congélation complète</button>
+      </div>
     </div>
 
-    <script>
-        function showTab(name, btn) {
-            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('pane-' + name).classList.add('active');
-            if (btn) btn.classList.add('active');
-        }
+    <!-- SELECTION ALIMENT -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ci-green">🥩</div>
+        <div><div class="card-title">Type d'aliment</div><div class="card-subtitle">Sélectionnez pour pré-remplir les propriétés thermiques</div></div>
+      </div>
+      <div class="food-grid" id="foodGrid"></div>
+      <div class="food-info-strip" id="foodInfoStrip">
+        <div class="fi-emoji" id="fi_emoji"></div>
+        <div>
+          <div class="fi-name" id="fi_name"></div>
+          <div class="fi-props">
+            <div class="fi-prop">Cp avant: <span id="fi_cp_av"></span> kJ/kg·°C</div>
+            <div class="fi-prop">Cp après: <span id="fi_cp_ap"></span> kJ/kg·°C</div>
+            <div class="fi-prop">Lf: <span id="fi_lf"></span> kJ/kg</div>
+            <div class="fi-prop">Tc: <span id="fi_tc"></span>°C</div>
+          </div>
+        </div>
+      </div>
+      <div class="info-box"><span>💡</span><span>Cliquez sur un aliment pour charger automatiquement ses propriétés thermiques. Vous pouvez ensuite ajuster manuellement.</span></div>
+    </div>
 
-        function toggleCongel() {
-            const v = document.getElementById('type_op').value;
-            document.getElementById('congel_params').style.display = v === 'congel' ? 'block' : 'none';
-        }
+    <!-- PARAMETRES -->
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon ci-blue">📦</div>
+          <div><div class="card-title">Paramètres du produit</div></div>
+        </div>
+        <div class="input-group"><label>Masse du produit (kg)</label><input type="number" id="masse" value="500" min="1"></div>
+        <div class="input-group"><label>Température initiale Ti (°C)</label><input type="number" id="Ti" value="20"></div>
+        <div class="input-group"><label>Température finale Tf (°C)</label><input type="number" id="Tf" value="4"></div>
+        <div class="input-group"><label>Cp avant congélation (kJ/kg·°C)</label><input type="number" id="Cp_av" value="3.8" step="0.1"></div>
+        <div id="congel_params" style="display:none">
+          <div class="input-group"><label>Température de congélation Tc (°C)</label><input type="number" id="Tc" value="-1.5" step="0.1"></div>
+          <div class="input-group"><label>Chaleur latente Lf (kJ/kg)</label><input type="number" id="Lf" value="334"></div>
+          <div class="input-group"><label>Cp après congélation (kJ/kg·°C)</label><input type="number" id="Cp_ap" value="1.9" step="0.1"></div>
+        </div>
+      </div>
 
-        function exempleDefaut() {
-            document.getElementById('type_op').value = 'congel';
-            toggleCongel();
-            document.getElementById('masse').value = 500;
-            document.getElementById('Ti').value = 15;
-            document.getElementById('Tf').value = -20;
-            document.getElementById('Tc').value = -1.5;
-            document.getElementById('Lf').value = 251;
-            document.getElementById('Cp_av').value = 3.5;
-            document.getElementById('Cp_ap').value = 1.8;
-            document.getElementById('COP').value = 2.5;
-            document.getElementById('duree').value = 6;
-            document.getElementById('prix').value = 1.2;
-            document.getElementById('nb_ops').value = 2;
-            document.getElementById('jours').value = 300;
-            calculer();
-        }
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon ci-purple">⚙️</div>
+          <div><div class="card-title">Système & Économie</div></div>
+        </div>
+        <div class="input-group"><label>COP de la machine frigorifique</label><input type="number" id="COP" value="2.5" step="0.1"></div>
+        <div class="input-group"><label>Durée de l'opération (h)</label><input type="number" id="duree" value="8" step="0.5"></div>
 
-        function rbox(label, val, unit, c) {
-            c = c || '#38bdf8';
-            return '<div class="result-box" style="border-left-color:' + c + '"><div class="result-value" style="color:' + c + '">' + val + ' <small style="font-size:13px">' + unit + '</small></div><div class="result-label">' + label + '</div></div>';
-        }
+        <!-- TARIFS ONEE MAROC -->
+        <div class="tariff-selector">
+          <div class="tariff-title">⚡ Tarif électricité ONEE Maroc</div>
+          <div class="tariff-options" id="tariffOptions"></div>
+          <div style="margin-top:10px">
+            <div class="input-group" style="margin:0">
+              <label>Ou entrez un prix personnalisé (DH/kWh)</label>
+              <input type="number" id="prix" value="1.174" step="0.001" oninput="deselTariff()">
+            </div>
+          </div>
+        </div>
 
-        function calculer() {
-            const type = document.getElementById('type_op').value;
-            const m = parseFloat(document.getElementById('masse').value);
-            const Ti = parseFloat(document.getElementById('Ti').value);
-            const Tf = parseFloat(document.getElementById('Tf').value);
-            const Cp_av = parseFloat(document.getElementById('Cp_av').value);
-            const COP = parseFloat(document.getElementById('COP').value);
-            const dur = parseFloat(document.getElementById('duree').value);
-            const prix = parseFloat(document.getElementById('prix').value);
-            const nops = parseFloat(document.getElementById('nb_ops').value);
-            const nj = parseFloat(document.getElementById('jours').value);
+        <div class="input-group"><label>Opérations par jour</label><input type="number" id="nb_ops" value="2" min="1"></div>
+        <div class="input-group"><label>Jours de fonctionnement / an</label><input type="number" id="jours" value="300" min="1"></div>
+      </div>
+    </div>
 
-            const err = document.getElementById('err_msg');
-            err.innerHTML = '';
+    <div class="btn-container">
+      <button class="btn btn-success" onclick="exempleDefaut()">📋 Exemple poulet</button>
+      <button class="btn btn-primary" onclick="calculer()">⚡ Calculer</button>
+    </div>
+    <div id="err_msg"></div>
 
-            if (type === 'refroid' && Tf >= Ti) { err.innerHTML = '<div class="error-msg">❌ Pour un refroidissement, Tf doit être < Ti !</div>'; return; }
-            if (type === 'congel' && Tf >= 0) { err.innerHTML = '<div class="error-msg">❌ Pour une congélation, Tf doit être négative !</div>'; return; }
+    <!-- RESULTATS -->
+    <div id="bloc_resultats">
+      <div class="success-banner" id="successBanner">
+        <span style="font-size:24px">✅</span>
+        <div>
+          <div style="font-weight:600;color:#34d399">Calcul effectué avec succès</div>
+          <div style="font-size:12px;color:var(--text-soft)" id="successSub"></div>
+        </div>
+      </div>
 
-            let Q1, Q2 = 0, Q3 = 0, Qtot, steps = '';
+      <div class="card" style="margin-top:20px">
+        <div class="card-header">
+          <div class="card-icon ci-blue">🔢</div>
+          <div><div class="card-title">Détail du calcul</div></div>
+        </div>
+        <div id="etapes"></div>
+      </div>
 
-            if (type === 'refroid') {
-                Q1 = m * Cp_av * (Ti - Tf);
-                Qtot = Q1;
-                steps = '<div class="step">📌 <strong>Refroidissement simple (pas de changement d\'état)</strong><br>'
-                    + 'Q = ' + m + ' × ' + Cp_av + ' × (' + Ti + ' − ' + Tf + ') = <span class="hl">' + Q1.toFixed(1) + ' kJ</span></div>';
-            } else {
-                const Tc = parseFloat(document.getElementById('Tc').value);
-                const Lf = parseFloat(document.getElementById('Lf').value);
-                const Cp_ap = parseFloat(document.getElementById('Cp_ap').value);
-                Q1 = m * Cp_av * (Ti - Tc);
-                Q2 = m * Lf;
-                Q3 = m * Cp_ap * (Tc - Tf);
-                Qtot = Q1 + Q2 + Q3;
-                steps = '<div class="step">🌡️ <strong>Phase 1 — Refroidissement de ' + Ti + '°C à ' + Tc + '°C (liquide)</strong><br>';
-                steps += 'Q₁ = ' + m + ' × ' + Cp_av + ' × (' + Ti + ' − (' + Tc + ')) = <span class="hl">' + Q1.toFixed(1) + ' kJ</span></div>';
-                steps += '<div class="step" style="border-color:#a78bfa">🧊 <strong>Phase 2 — Solidification à ' + Tc + '°C</strong><br>';
-                steps += 'Q₂ = ' + m + ' × ' + Lf + ' = <span class="hl">' + Q2.toFixed(1) + ' kJ</span>';
-                steps += ' &nbsp;<small style="color:#94a3b8">(' + ((Q2 / Qtot) * 100).toFixed(1) + '% du total)</small></div>';
-                steps += '<div class="step" style="border-color:#f59e0b">❄️ <strong>Phase 3 — Refroidissement de ' + Tc + '°C à ' + Tf + '°C (solide)</strong><br>';
-                steps += 'Q₃ = ' + m + ' × ' + Cp_ap + ' × (' + Tc + ' − (' + Tf + ')) = <span class="hl">' + Q3.toFixed(1) + ' kJ</span></div>';
-                steps += '<div class="step" style="border-color:#ef4444">🔴 <strong>Q_totale = ' + Q1.toFixed(0) + ' + ' + Q2.toFixed(0) + ' + ' + Q3.toFixed(0) + ' = <span class="hl">' + Qtot.toFixed(0) + ' kJ</span></strong></div>';
-            }
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon ci-purple">📌</div>
+          <div><div class="card-title">Résultats principaux</div></div>
+        </div>
+        <div class="grid3" id="res_grid"></div>
+      </div>
 
-            const Q_kWh = Qtot / 3600;
-            const P_fr = Q_kWh / dur;
-            const E_elec = Q_kWh / COP;
-            const P_elec = P_fr / COP;
-            const c_op = E_elec * prix;
-            const c_jour = c_op * nops;
-            const c_mois = c_jour * nj / 12;
-            const c_an = c_jour * nj;
-            const c_kg = c_op / m;
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon ci-orange">💰</div>
+          <div><div class="card-title">Coûts énergétiques</div><div class="card-subtitle">Basé sur les tarifs ONEE Maroc</div></div>
+        </div>
+        <div class="grid3" id="cout_grid"></div>
+        <div id="cout_bar" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
 
-            steps += '<div class="step" style="border-color:#38bdf8">⚡ P_froid = ' + Q_kWh.toFixed(2) + ' kWh ÷ ' + dur + ' h = <span class="hl">' + P_fr.toFixed(2) + ' kW</span></div>';
-            steps += '<div class="step" style="border-color:#f59e0b">🔌 E_élec = ' + Q_kWh.toFixed(2) + ' ÷ ' + COP + ' = <span class="hl">' + E_elec.toFixed(2) + ' kWh</span></div>';
+  <!-- ===== INTRO ===== -->
+  <div id="pane-intro" class="tab-pane">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ci-blue">📚</div>
+        <div><div class="card-title">Comprendre la Thermodynamique du Froid</div></div>
+      </div>
+      <div class="grid2">
+        <div>
+          <p class="section-title">Grandeurs calculées</p>
+          <div class="step"><strong>1. Chaleur sensible</strong><br>Énergie retirée pour baisser T sans changement d'état.<br><span class="hl">Q = m × Cp × ΔT</span></div>
+          <div class="step" style="border-color:var(--accent2)"><strong>2. Chaleur latente</strong><br>Énergie retirée lors du changement d'état liquide→solide.<br><span class="hl">Q = m × Lf</span></div>
+          <div class="step" style="border-color:var(--accent4)"><strong>3. COP</strong><br>Coefficient de Performance = ratio énergie utile / électrique.<br><span class="hl">COP = Q_froid / W_élec</span></div>
+        </div>
+        <div>
+          <p class="section-title">Les 3 phases de congélation</p>
+          <div class="phase-box p1">🌡️ <strong>Phase 1</strong> — Refroidissement de Ti → Tc (liquide)<br><small style="color:var(--text-muted)">Q₁ = m × Cp_avant × (Ti − Tc)</small></div>
+          <div class="phase-box p2">🧊 <strong>Phase 2</strong> — Solidification à Tc (changement d'état)<br><small style="color:var(--text-muted)">Q₂ = m × Lf (≈ 60-70% de l'énergie totale)</small></div>
+          <div class="phase-box p3">❄️ <strong>Phase 3</strong> — Refroidissement de Tc → Tf (solide)<br><small style="color:var(--text-muted)">Q₃ = m × Cp_après × (Tc − Tf)</small></div>
+          <p style="color:var(--text-muted);font-size:12px;margin-top:10px">Sans congélation → Phase 1 seulement.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ci-orange">⚡</div>
+        <div><div class="card-title">Tarifs ONEE — Électricité au Maroc</div><div class="card-subtitle">Tarification MT/BT 2024</div></div>
+      </div>
+      <table>
+        <tr><th>Tranche</th><th>Consommation</th><th>Prix (DH/kWh)</th><th>Usage typique</th></tr>
+        <tr><td>Tranche 1</td><td>0 – 100 kWh/mois</td><td style="color:var(--accent3)"><strong>0.900</strong></td><td>Très faible</td></tr>
+        <tr><td>Tranche 2</td><td>101 – 200 kWh/mois</td><td style="color:var(--accent3)"><strong>1.020</strong></td><td>Petit atelier</td></tr>
+        <tr><td>Tranche 3</td><td>201 – 500 kWh/mois</td><td style="color:var(--accent4)"><strong>1.174</strong></td><td>Industrie légère</td></tr>
+        <tr><td>Tranche 4</td><td>501 – 1000 kWh/mois</td><td style="color:var(--accent4)"><strong>1.281</strong></td><td>Industrie moyenne</td></tr>
+        <tr><td>Industrie MT</td><td>Moyenne tension</td><td style="color:var(--accent5)"><strong>0.780</strong></td><td>Grande industrie</td></tr>
+      </table>
+      <div class="info-box" style="margin-top:12px"><span>ℹ️</span><span>Ces tarifs sont indicatifs pour 2024. Des taxes et redevances s'appliquent. Contactez l'ONEE pour les tarifs officiels en vigueur.</span></div>
+    </div>
+  </div>
 
-            document.getElementById('etapes').innerHTML = steps;
+  <!-- ===== EQUATIONS ===== -->
+  <div id="pane-equations" class="tab-pane">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ci-purple">📐</div>
+        <div><div class="card-title">Équations utilisées</div></div>
+      </div>
+      <p class="section-title">1. Chaleur sensible</p>
+      <div class="formula-box">Q_sensible = m × Cp × |ΔT|
 
-            document.getElementById('res_grid').innerHTML =
-                rbox('Chaleur totale extraite', (Qtot / 1000).toFixed(2), 'MJ', '#38bdf8') +
-                rbox('Chaleur totale extraite', Q_kWh.toFixed(2), 'kWh', '#38bdf8') +
-                rbox('Puissance frigorifique utile', P_fr.toFixed(2), 'kW', '#10b981') +
-                rbox('Puissance électrique absorbée', P_elec.toFixed(2), 'kW', '#a78bfa') +
-                rbox('Énergie électrique / opération', E_elec.toFixed(2), 'kWh', '#f59e0b') +
-                rbox('Chaleur spécifique / kg', (Qtot / m / 1000).toFixed(3), 'MJ/kg', '#fb923c');
+m = masse [kg]  |  Cp = chaleur massique [kJ/(kg·°C)]  |  ΔT = écart de température [°C]</div>
+      <p class="section-title">2. Chaleur latente</p>
+      <div class="formula-box">Q_latente = m × Lf
 
-            document.getElementById('cout_grid').innerHTML =
-                rbox('Coût / opération', c_op.toFixed(2), 'DH', '#f59e0b') +
-                rbox('Coût / kg de produit', c_kg.toFixed(4), 'DH/kg', '#f59e0b') +
-                rbox('Coût journalier (×' + nops + ' ops)', c_jour.toFixed(2), 'DH/jour', '#ef4444') +
-                rbox('Coût mensuel estimé', c_mois.toFixed(0), 'DH/mois', '#ef4444') +
-                rbox('Coût annuel (' + nj + ' jours)', c_an.toFixed(0), 'DH/an', '#dc2626') +
-                rbox('COP utilisé', COP, '(sans unité)', '#10b981');
+Lf = chaleur latente de congélation [kJ/kg]
+Eau pure : Lf = 334 kJ/kg  |  Aliments : Lf = fw × 334  (fw = fraction d'eau)</div>
+      <p class="section-title">3. Congélation — 3 phases</p>
+      <div class="formula-box">Q_totale = Q₁ + Q₂ + Q₃
+Q₁ = m × Cp_avant × (Ti − Tc)   → refroidissement liquide
+Q₂ = m × Lf                      → solidification à Tc
+Q₃ = m × Cp_après × (Tc − Tf)   → refroidissement solide</div>
+      <p class="section-title">4. Puissance & COP</p>
+      <div class="formula-box">P_froid [kW] = Q_total [kJ] / (durée [h] × 3600)
+COP = Q_froid / W_électrique  →  W_élec = Q_froid / COP</div>
+      <p class="section-title">5. Coûts (DH)</p>
+      <div class="formula-box">Coût/opération  = (Q_kWh / COP) × Prix_DH/kWh
+Coût journalier = Coût/op × nb_ops
+Coût annuel     = Coût journalier × jours/an</div>
+    </div>
+  </div>
 
-            document.getElementById('bloc_resultats').style.display = 'block';
-        }
+  <!-- ===== SCENARIOS ===== -->
+  <div id="pane-scenarios" class="tab-pane">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ci-green">🔄</div>
+        <div><div class="card-title">Comparaison de scénarios</div><div class="card-subtitle">500 kg de filets de poulet — Refroid +4°C vs Congélation −20°C</div></div>
+      </div>
+      <div style="text-align:center"><button class="btn btn-primary" onclick="comparerScenarios()">🔄 Lancer la comparaison</button></div>
+      <div id="scen_result" style="margin-top:20px"></div>
+    </div>
+  </div>
 
-        function comparerScenarios() {
-            const m = 500, Cp_av = 3.5, Cp_ap = 1.8, Lf = 251, Ti = 15, Tc = -1.5, COP = 2.5, px = 1.2, nb = 2, nj = 300;
+  <!-- ===== SENSIBILITE ===== -->
+  <div id="pane-sensibilite" class="tab-pane">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ci-orange">📊</div>
+        <div><div class="card-title">Analyse de sensibilité</div><div class="card-subtitle">Impact du COP et du tarif ONEE sur le coût annuel</div></div>
+      </div>
+      <div style="text-align:center"><button class="btn btn-primary" onclick="analyserSens()">📊 Analyser</button></div>
+      <div id="sens_result" style="margin-top:20px"></div>
+    </div>
+  </div>
 
-            const Tf1 = 4, d1 = 4;
-            const Qs1 = m * Cp_av * (Ti - Tf1);
-            const E1 = (Qs1 / 3600) / COP, P1 = (Qs1 / 3600) / d1;
-            const c1 = E1 * px, ca1 = c1 * nb * nj;
+</div>
+<script>
+// ===== FOOD DATABASE =====
+const FOODS = [
+  { id:'poulet',  emoji:'🍗', name:'Poulet',    cp_av:3.5,  cp_ap:1.80, lf:251, tc:-1.5 },
+  { id:'boeuf',   emoji:'🥩', name:'Bœuf',      cp_av:3.2,  cp_ap:1.70, lf:213, tc:-2.2 },
+  { id:'poisson', emoji:'🐟', name:'Poisson',   cp_av:3.7,  cp_ap:2.00, lf:275, tc:-2.0 },
+  { id:'crevette',emoji:'🦐', name:'Crevette',  cp_av:3.6,  cp_ap:1.90, lf:260, tc:-2.0 },
+  { id:'lait',    emoji:'🥛', name:'Lait',      cp_av:3.9,  cp_ap:2.00, lf:289, tc:-0.5 },
+  { id:'fromage', emoji:'🧀', name:'Fromage',   cp_av:2.8,  cp_ap:1.60, lf:150, tc:-2.5 },
+  { id:'legumes', emoji:'🥦', name:'Légumes',   cp_av:4.0,  cp_ap:2.00, lf:302, tc:-1.0 },
+  { id:'fruits',  emoji:'🍎', name:'Fruits',    cp_av:3.8,  cp_ap:1.90, lf:280, tc:-1.5 },
+  { id:'pain',    emoji:'🍞', name:'Pain',      cp_av:2.7,  cp_ap:1.40, lf:180, tc:-5.0 },
+  { id:'glace',   emoji:'🍦', name:'Glace',     cp_av:2.0,  cp_ap:1.70, lf:196, tc:-3.0 },
+  { id:'agneau',  emoji:'🫀', name:'Agneau',    cp_av:3.3,  cp_ap:1.75, lf:225, tc:-2.0 },
+  { id:'perso',   emoji:'⚙️', name:'Manuel',    cp_av:null, cp_ap:null, lf:null, tc:null },
+];
 
-            const Tf2 = -20, d2 = 8;
-            const Qs2 = m * Cp_av * (Ti - Tc) + m * Lf + m * Cp_ap * (Tc - Tf2);
-            const E2 = (Qs2 / 3600) / COP, P2 = (Qs2 / 3600) / d2;
-            const c2 = E2 * px, ca2 = c2 * nb * nj;
+// ===== TARIFFS ONEE MAROC =====
+const TARIFFS = [
+  { id:'t1',  name:'Tranche 1', price:0.900,  desc:'0–100 kWh/mois' },
+  { id:'t2',  name:'Tranche 2', price:1.020,  desc:'101–200 kWh/mois' },
+  { id:'t3',  name:'Tranche 3', price:1.174,  desc:'201–500 kWh/mois' },
+  { id:'t4',  name:'Tranche 4', price:1.281,  desc:'501–1000 kWh/mois' },
+  { id:'mt',  name:'MT Indus.',  price:0.780,  desc:'Moyenne tension' },
+];
 
-            const ratio = (Qs2 / Qs1).toFixed(1);
-            const pct_lat = ((m * Lf / Qs2) * 100).toFixed(1);
+let currentOp = 'refroid';
+let selectedFood = null;
 
-            document.getElementById('scen_result').innerHTML =
-                '<div class="grid2">' +
-                '<div class="s-card s1-border"><h3 style="color:#38bdf8">📘 Scénario 1 — Refroid +4°C</h3>' +
-                '<table><tr><th>Paramètre</th><th>Valeur</th></tr>' +
-                '<tr><td>Chaleur extraite</td><td>' + (Qs1 / 1000).toFixed(2) + ' MJ</td></tr>' +
-                '<tr><td>Puissance frig.</td><td>' + P1.toFixed(2) + ' kW</td></tr>' +
-                '<tr><td>Énergie électrique</td><td>' + E1.toFixed(2) + ' kWh</td></tr>' +
-                '<tr><td>Coût / opération</td><td>' + c1.toFixed(2) + ' DH</td></tr>' +
-                '<tr><td><strong>Coût annuel</strong></td><td class="hl"><strong>' + ca1.toFixed(0) + ' DH</strong></td></tr>' +
-                '</table></div>' +
-                '<div class="s-card s2-border"><h3 style="color:#f59e0b">📙 Scénario 2 — Congélation −20°C</h3>' +
-                '<table><tr><th>Paramètre</th><th>Valeur</th></tr>' +
-                '<tr><td>Chaleur extraite</td><td>' + (Qs2 / 1000).toFixed(2) + ' MJ</td></tr>' +
-                '<tr><td>Puissance frig.</td><td>' + P2.toFixed(2) + ' kW</td></tr>' +
-                '<tr><td>Énergie électrique</td><td>' + E2.toFixed(2) + ' kWh</td></tr>' +
-                '<tr><td>Coût / opération</td><td>' + c2.toFixed(2) + ' DH</td></tr>' +
-                '<tr><td><strong>Coût annuel</strong></td><td class="hl"><strong>' + ca2.toFixed(0) + ' DH</strong></td></tr>' +
-                '</table></div></div>' +
-                '<div class="card" style="margin-top:12px"><h3 style="color:#10b981">💡 Analyse comparative</h3>' +
-                '<p style="margin:8px 0">• La congélation nécessite <strong style="color:#f87171">' + ratio + '× plus d\'énergie</strong> que le refroidissement simple.</p>' +
-                '<p style="margin:8px 0">• La chaleur latente représente <strong style="color:#fbbf24">' + pct_lat + '% de l\'énergie totale</strong> de congélation → c\'est la phase dominante.</p>' +
-                '<p style="margin:8px 0">• Surcoût annuel de la congélation : <strong style="color:#ef4444">+' + (ca2 - ca1).toFixed(0) + ' DH/an</strong></p>' +
-                '<p style="margin:8px 0">• Malgré son coût, la congélation est indispensable pour la conservation longue durée.</p></div>';
-        }
+// ===== INIT =====
+function init() {
+  buildFoodGrid();
+  buildTariffOptions();
+  selectTariff('t3');
+  calculer();
+}
 
-        function analyserSens() {
-            const m = 500, Cp_av = 3.5, Cp_ap = 1.8, Lf = 251, Ti = 15, Tc = -1.5, Tf = -20;
-            const Q = (m * Cp_av * (Ti - Tc) + m * Lf + m * Cp_ap * (Tc - Tf)) / 3600;
-            const nb = 2, nj = 300, px_ref = 1.2, COP_ref = 2.5;
+// ===== FOOD GRID =====
+function buildFoodGrid() {
+  const g = document.getElementById('foodGrid');
+  g.innerHTML = FOODS.map(f =>
+    '<div class="food-card" id="fc_'+f.id+'" onclick="selectFood(\''+f.id+'\')">' +
+    '<span class="emoji">'+f.emoji+'</span>' +
+    '<div class="fname">'+f.name+'</div>' +
+    '</div>'
+  ).join('');
+}
 
-            const COPs = [1.5, 2.0, 2.5, 3.0, 3.5, 4.0];
-            const prix = [0.8, 1.0, 1.2, 1.5, 1.8, 2.0];
-            const c_ref = (Q / COP_ref) * px_ref * nb * nj;
+function selectFood(id) {
+  const f = FOODS.find(x => x.id === id);
+  if (!f) return;
+  document.querySelectorAll('.food-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('fc_'+id).classList.add('selected');
+  selectedFood = f;
+  if (f.cp_av !== null) {
+    document.getElementById('Cp_av').value = f.cp_av;
+    if (f.cp_ap !== null) document.getElementById('Cp_ap').value = f.cp_ap;
+    if (f.lf !== null) document.getElementById('Lf').value = f.lf;
+    if (f.tc !== null) document.getElementById('Tc').value = f.tc;
+  }
+  // Show info strip
+  const strip = document.getElementById('foodInfoStrip');
+  if (f.cp_av !== null) {
+    document.getElementById('fi_emoji').textContent = f.emoji;
+    document.getElementById('fi_name').textContent = f.name;
+    document.getElementById('fi_cp_av').textContent = f.cp_av;
+    document.getElementById('fi_cp_ap').textContent = f.cp_ap;
+    document.getElementById('fi_lf').textContent = f.lf;
+    document.getElementById('fi_tc').textContent = f.tc;
+    strip.classList.add('show');
+  } else {
+    strip.classList.remove('show');
+  }
+}
 
-            let html = '<div class="card"><h3 style="color:#38bdf8">Tableau 1 — Effet du COP (prix fixe = 1.2 DH/kWh)</h3>' +
-                '<table><tr><th>COP</th><th>Énergie élec/op (kWh)</th><th>Coût/op (DH)</th><th>Coût annuel (DH)</th><th>Variation</th></tr>';
-            COPs.forEach(c => {
-                const ca = (Q / c) * px_ref * nb * nj;
-                const d = ((ca - c_ref) / c_ref * 100).toFixed(1);
-                const badge = c === COP_ref ? 'badge-eq' : (ca < c_ref ? 'badge-down' : 'badge-up');
-                const label = c === COP_ref ? 'Référence' : (d > 0 ? '+' + d + '%' : d + '%');
-                const bg = c === COP_ref ? 'background:#1e3a5f;' : '';
-                html += '<tr style="' + bg + '"><td>' + c + '</td><td>' + (Q / c).toFixed(2) + '</td><td>' + ((Q / c) * px_ref).toFixed(2) + '</td><td>' + ca.toFixed(0) + '</td><td><span class="badge ' + badge + '">' + label + '</span></td></tr>';
-            });
-            html += '</table></div>';
+// ===== TARIFF OPTIONS =====
+function buildTariffOptions() {
+  const c = document.getElementById('tariffOptions');
+  c.innerHTML = TARIFFS.map(t =>
+    '<div class="tariff-option" id="to_'+t.id+'" onclick="selectTariff(\''+t.id+'\')">' +
+    '<div class="t-name">'+t.name+'</div>' +
+    '<div class="t-price">'+t.price.toFixed(3)+' <small style=\"font-size:10px;font-weight:400;color:var(--text-soft)\">DH/kWh</small></div>' +
+    '<div class="t-desc">'+t.desc+'</div>' +
+    '</div>'
+  ).join('');
+}
 
-            html += '<div class="card"><h3 style="color:#38bdf8">Tableau 2 — Effet du prix de l\'énergie (COP fixe = 2.5)</h3>' +
-                '<table><tr><th>Prix (DH/kWh)</th><th>Coût/op (DH)</th><th>Coût journalier (DH)</th><th>Coût annuel (DH)</th><th>Variation</th></tr>';
-            prix.forEach(p => {
-                const ca = (Q / COP_ref) * p * nb * nj;
-                const d = ((ca - c_ref) / c_ref * 100).toFixed(1);
-                const badge = p === px_ref ? 'badge-eq' : (ca < c_ref ? 'badge-down' : 'badge-up');
-                const label = p === px_ref ? 'Référence' : (d > 0 ? '+' + d + '%' : d + '%');
-                const bg = p === px_ref ? 'background:#1e3a5f;' : '';
-                html += '<tr style="' + bg + '"><td>' + p + '</td><td>' + ((Q / COP_ref) * p).toFixed(2) + '</td><td>' + ((Q / COP_ref) * p * nb).toFixed(2) + '</td><td>' + ca.toFixed(0) + '</td><td><span class="badge ' + badge + '">' + label + '</span></td></tr>';
-            });
-            html += '</table></div>';
+function selectTariff(id) {
+  const t = TARIFFS.find(x => x.id === id);
+  if (!t) return;
+  document.querySelectorAll('.tariff-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('to_'+id).classList.add('selected');
+  document.getElementById('prix').value = t.price.toFixed(3);
+}
 
-            html += '<div class="card"><h3 style="color:#10b981">📌 Interprétation</h3>' +
-                '<p style="margin:8px 0">• Le <strong>COP</strong> est le paramètre le plus influent : passer de COP 1.5 → 4.0 divise les coûts par <strong style="color:#86efac">' + ((Q / 1.5) / (Q / 4.0)).toFixed(1) + '</strong>.</p>' +
-                '<p style="margin:8px 0">• Le <strong>prix de l\'énergie</strong> a un effet strictement proportionnel : doubler le prix double le coût.</p>' +
-                '<p style="margin:8px 0">• <strong>Recommandation</strong> : Investir dans une machine à COP élevé est très rentable sur le long terme.</p></div>';
+function deselTariff() {
+  document.querySelectorAll('.tariff-option').forEach(o => o.classList.remove('selected'));
+}
 
-            document.getElementById('sens_result').innerHTML = html;
-        }
+// ===== OPERATION TYPE =====
+function setOp(type) {
+  currentOp = type;
+  document.getElementById('btn_refroid').classList.toggle('active', type==='refroid');
+  document.getElementById('btn_congel').classList.toggle('active', type==='congel');
+  document.getElementById('congel_params').style.display = type==='congel' ? 'block' : 'none';
+  if (type==='refroid') document.getElementById('Tf').value = 4;
+  else document.getElementById('Tf').value = -20;
+}
 
-        // Initialize on load
-        document.addEventListener('DOMContentLoaded', function () {
-            calculer();
-        });
-    </script>
+// ===== EXAMPLE =====
+function exempleDefaut() {
+  setOp('congel');
+  selectFood('poulet');
+  document.getElementById('masse').value = 500;
+  document.getElementById('Ti').value = 15;
+  document.getElementById('Tf').value = -20;
+  document.getElementById('COP').value = 2.5;
+  document.getElementById('duree').value = 6;
+  document.getElementById('nb_ops').value = 2;
+  document.getElementById('jours').value = 300;
+  selectTariff('t3');
+  calculer();
+}
+
+// ===== RESULT BOX HELPER =====
+function rbox(label, val, unit, colorClass, extra) {
+  colorClass = colorClass || 'rb-blue';
+  const valStr = typeof val === 'number' ? val : val;
+  return '<div class="result-box '+colorClass+(extra?' '+extra:'')+'">' +
+    '<div class="result-value" style="color:var(--accent)">' + valStr +
+    (unit ? ' <span class="result-unit">'+unit+'</span>' : '') + '</div>' +
+    '<div class="result-label">'+label+'</div></div>';
+}
+
+function rboxColored(label, val, unit, hexColor) {
+  return '<div class="result-box" style="border-left:3px solid '+hexColor+'">' +
+    '<div class="result-value" style="color:'+hexColor+'">'+val+
+    (unit ? ' <span class="result-unit">'+unit+'</span>' : '') + '</div>' +
+    '<div class="result-label">'+label+'</div></div>';
+}
+
+// ===== CALCULATE =====
+function calculer() {
+  const type = currentOp;
+  const m = parseFloat(document.getElementById('masse').value);
+  const Ti = parseFloat(document.getElementById('Ti').value);
+  const Tf = parseFloat(document.getElementById('Tf').value);
+  const Cp_av = parseFloat(document.getElementById('Cp_av').value);
+  const COP = parseFloat(document.getElementById('COP').value);
+  const dur = parseFloat(document.getElementById('duree').value);
+  const prix = parseFloat(document.getElementById('prix').value);
+  const nops = parseFloat(document.getElementById('nb_ops').value);
+  const nj = parseFloat(document.getElementById('jours').value);
+  const err = document.getElementById('err_msg');
+  err.innerHTML = '';
+
+  if (!m || !Ti && Ti!==0 || (!Tf && Tf!==0) || !Cp_av || !COP || !dur || !prix) {
+    err.innerHTML = '<div class="error-msg">⚠️ Veuillez remplir tous les champs requis.</div>'; return;
+  }
+  if (type === 'refroid' && Tf >= Ti) {
+    err.innerHTML = '<div class="error-msg">❌ Pour un refroidissement, Tf doit être inférieure à Ti !</div>'; return;
+  }
+  if (type === 'congel' && Tf >= 0) {
+    err.innerHTML = '<div class="error-msg">❌ Pour une congélation, Tf doit être négative !</div>'; return;
+  }
+
+  let Q1, Q2=0, Q3=0, Qtot, steps='';
+
+  if (type === 'refroid') {
+    Q1 = m * Cp_av * (Ti - Tf);
+    Qtot = Q1;
+    steps = '<div class="step">📌 <strong>Refroidissement simple (sans changement d\'état)</strong><br>'
+      + 'Q = '+m+' × '+Cp_av+' × ('+Ti+' − '+Tf+') = <span class="hl">'+Q1.toFixed(1)+' kJ</span></div>';
+  } else {
+    const Tc = parseFloat(document.getElementById('Tc').value);
+    const Lf = parseFloat(document.getElementById('Lf').value);
+    const Cp_ap = parseFloat(document.getElementById('Cp_ap').value);
+    Q1 = m * Cp_av * (Ti - Tc);
+    Q2 = m * Lf;
+    Q3 = m * Cp_ap * (Tc - Tf);
+    Qtot = Q1 + Q2 + Q3;
+    const pct1 = (Q1/Qtot*100).toFixed(1);
+    const pct2 = (Q2/Qtot*100).toFixed(1);
+    const pct3 = (Q3/Qtot*100).toFixed(1);
+    steps = '<div class="step">🌡️ <strong>Phase 1 — Liquide: '+Ti+'°C → '+Tc+'°C</strong><br>'
+      + 'Q₁ = '+m+' × '+Cp_av+' × ('+Ti+' − ('+Tc+')) = <span class="hl">'+Q1.toFixed(1)+' kJ</span>'
+      + ' <span style="color:var(--text-muted);font-size:11px">('+pct1+'%)</span></div>';
+    steps += '<div class="step" style="border-color:var(--accent2)">🧊 <strong>Phase 2 — Solidification à '+Tc+'°C</strong><br>'
+      + 'Q₂ = '+m+' × '+Lf+' = <span class="hl">'+Q2.toFixed(1)+' kJ</span>'
+      + ' <span style="color:var(--accent4);font-size:11px;font-weight:700">('+pct2+'% — phase dominante)</span></div>';
+    steps += '<div class="step" style="border-color:var(--accent4)">❄️ <strong>Phase 3 — Solide: '+Tc+'°C → '+Tf+'°C</strong><br>'
+      + 'Q₃ = '+m+' × '+Cp_ap+' × ('+Tc+' − ('+Tf+')) = <span class="hl">'+Q3.toFixed(1)+' kJ</span>'
+      + ' <span style="color:var(--text-muted);font-size:11px">('+pct3+'%)</span></div>';
+    steps += '<div class="step" style="border-color:var(--accent5)">🔴 <strong>Q_totale = '+Q1.toFixed(0)+' + '+Q2.toFixed(0)+' + '+Q3.toFixed(0)+' = <span class="hl">'+Qtot.toFixed(0)+' kJ</span></strong></div>';
+
+    // Phase progress bars
+    steps += '<div style="margin:12px 0 4px;font-size:12px;color:var(--text-muted)">Répartition des phases :</div>';
+    steps += '<div style="display:flex;gap:6px;align-items:center;font-size:12px;margin:4px 0"><span style="width:80px;color:var(--accent)">Phase 1</span><div class="progress-bar-wrap" style="flex:1"><div class="progress-bar pb-blue" style="width:'+pct1+'%"></div></div><span style="width:40px;text-align:right;color:var(--text-soft)">'+pct1+'%</span></div>';
+    steps += '<div style="display:flex;gap:6px;align-items:center;font-size:12px;margin:4px 0"><span style="width:80px;color:var(--accent3)">Phase 2</span><div class="progress-bar-wrap" style="flex:1"><div class="progress-bar pb-green" style="width:'+pct2+'%"></div></div><span style="width:40px;text-align:right;color:var(--text-soft)">'+pct2+'%</span></div>';
+    steps += '<div style="display:flex;gap:6px;align-items:center;font-size:12px;margin:4px 0"><span style="width:80px;color:var(--accent4)">Phase 3</span><div class="progress-bar-wrap" style="flex:1"><div class="progress-bar pb-orange" style="width:'+pct3+'%"></div></div><span style="width:40px;text-align:right;color:var(--text-soft)">'+pct3+'%</span></div>';
+  }
+
+  const Q_kWh = Qtot / 3600;
+  const P_fr = Q_kWh / dur;
+  const E_elec = Q_kWh / COP;
+  const P_elec = P_fr / COP;
+  const c_op = E_elec * prix;
+  const c_jour = c_op * nops;
+  const c_mois = c_jour * nj / 12;
+  const c_an = c_jour * nj;
+  const c_kg = c_op / m;
+
+  steps += '<div class="step" style="border-color:var(--accent)">⚡ P_froid = '+Q_kWh.toFixed(3)+' kWh ÷ '+dur+' h = <span class="hl">'+P_fr.toFixed(3)+' kW</span></div>';
+  steps += '<div class="step" style="border-color:var(--accent4)">🔌 E_élec = '+Q_kWh.toFixed(3)+' ÷ COP '+COP+' = <span class="hl">'+E_elec.toFixed(3)+' kWh</span></div>';
+
+  document.getElementById('etapes').innerHTML = steps;
+
+  document.getElementById('res_grid').innerHTML =
+    rboxColored('Chaleur totale extraite', (Qtot/1000).toFixed(3), 'MJ', '#38bdf8') +
+    rboxColored('Chaleur totale extraite', Q_kWh.toFixed(3), 'kWh', '#38bdf8') +
+    rboxColored('Puissance frigorifique', P_fr.toFixed(3), 'kW', '#34d399') +
+    rboxColored('Puissance électrique', P_elec.toFixed(3), 'kW', '#818cf8') +
+    rboxColored('Énergie élec / opération', E_elec.toFixed(3), 'kWh', '#f59e0b') +
+    rboxColored('Chaleur / kg produit', (Qtot/m/1000).toFixed(4), 'MJ/kg', '#fb923c');
+
+  document.getElementById('cout_grid').innerHTML =
+    rboxColored('Coût / opération', c_op.toFixed(2), 'DH', '#f59e0b') +
+    rboxColored('Coût / kg produit', c_kg.toFixed(4), 'DH/kg', '#f59e0b') +
+    rboxColored('Coût journalier (×'+nops+')', c_jour.toFixed(2), 'DH/j', '#ef4444') +
+    rboxColored('Coût mensuel estimé', c_mois.toFixed(0), 'DH/mois', '#ef4444') +
+    rboxColored('Coût annuel ('+nj+' jours)', c_an.toFixed(0), 'DH/an', '#dc2626') +
+    rboxColored('COP utilisé', COP, '', '#34d399');
+
+  // Cost bar chart
+  document.getElementById('cout_bar').innerHTML =
+    '<div class="section-title">Répartition du coût annuel estimé</div>' +
+    '<div style="display:flex;gap:8px;align-items:center;font-size:12px;margin:6px 0">' +
+      '<span style="width:120px;color:var(--text-soft)">Énergie utile</span>' +
+      '<div class="progress-bar-wrap" style="flex:1"><div class="progress-bar pb-blue" style="width:'+(100/COP*COP).toFixed(0)+'%"></div></div>' +
+      '<span style="width:80px;text-align:right;color:var(--text-soft)">'+((Q_kWh*prix*nops*nj).toFixed(0))+' DH</span></div>' +
+    '<div style="display:flex;gap:8px;align-items:center;font-size:12px;margin:6px 0">' +
+      '<span style="width:120px;color:var(--text-soft)">Total électrique</span>' +
+      '<div class="progress-bar-wrap" style="flex:1"><div class="progress-bar pb-orange" style="width:100%"></div></div>' +
+      '<span style="width:80px;text-align:right;color:var(--accent4)">'+c_an.toFixed(0)+' DH</span></div>';
+
+  // Success banner
+  const banner = document.getElementById('successBanner');
+  banner.classList.add('show');
+  const foodName = selectedFood ? ' — '+selectedFood.emoji+' '+selectedFood.name : '';
+  document.getElementById('successSub').textContent = m+'kg'+foodName+' | '+type === 'congel' ? 'Congélation '+Ti+'°C→'+Tf+'°C' : 'Refroid '+Ti+'°C→'+Tf+'°C';
+  document.getElementById('successSub').textContent = m+' kg'+foodName+' | '+
+    (type==='congel' ? 'Congélation '+Ti+'°C → '+Tf+'°C' : 'Refroidissement '+Ti+'°C → '+Tf+'°C');
+
+  document.getElementById('bloc_resultats').style.display = 'block';
+}
+
+// ===== COMPARE SCENARIOS =====
+function comparerScenarios() {
+  const m=500, Cp_av=3.5, Cp_ap=1.8, Lf=251, Ti=15, Tc=-1.5, COP=2.5, px=1.174, nb=2, nj=300;
+  const Tf1=4, d1=4;
+  const Qs1=m*Cp_av*(Ti-Tf1);
+  const E1=(Qs1/3600)/COP, P1=(Qs1/3600)/d1;
+  const c1=E1*px, ca1=c1*nb*nj;
+  const Tf2=-20, d2=8;
+  const Qs2=m*Cp_av*(Ti-Tc)+m*Lf+m*Cp_ap*(Tc-Tf2);
+  const E2=(Qs2/3600)/COP, P2=(Qs2/3600)/d2;
+  const c2=E2*px, ca2=c2*nb*nj;
+  const ratio=(Qs2/Qs1).toFixed(1), pct_lat=((m*Lf/Qs2)*100).toFixed(1);
+
+  document.getElementById('scen_result').innerHTML =
+    '<div class="grid2">'+
+    '<div class="scenario-card s1-border"><div class="card-header"><div class="card-icon ci-blue">📘</div><div><div class="card-title">Scénario 1 — Refroid +4°C</div></div></div>'+
+    '<table><tr><th>Paramètre</th><th>Valeur</th></tr>'+
+    '<tr><td>Chaleur extraite</td><td style="color:var(--accent)">'+(Qs1/1000).toFixed(2)+' MJ</td></tr>'+
+    '<tr><td>Puissance frig.</td><td>'+P1.toFixed(3)+' kW</td></tr>'+
+    '<tr><td>Énergie élec.</td><td>'+E1.toFixed(3)+' kWh</td></tr>'+
+    '<tr><td>Coût / opération</td><td>'+c1.toFixed(2)+' DH</td></tr>'+
+    '<tr><td><strong>Coût annuel</strong></td><td><span class="hl">'+ca1.toFixed(0)+' DH</span></td></tr>'+
+    '</table></div>'+
+    '<div class="scenario-card s2-border"><div class="card-header"><div class="card-icon ci-orange">📙</div><div><div class="card-title">Scénario 2 — Congélation −20°C</div></div></div>'+
+    '<table><tr><th>Paramètre</th><th>Valeur</th></tr>'+
+    '<tr><td>Chaleur extraite</td><td style="color:var(--accent4)">'+(Qs2/1000).toFixed(2)+' MJ</td></tr>'+
+    '<tr><td>Puissance frig.</td><td>'+P2.toFixed(3)+' kW</td></tr>'+
+    '<tr><td>Énergie élec.</td><td>'+E2.toFixed(3)+' kWh</td></tr>'+
+    '<tr><td>Coût / opération</td><td>'+c2.toFixed(2)+' DH</td></tr>'+
+    '<tr><td><strong>Coût annuel</strong></td><td><span class="hl">'+ca2.toFixed(0)+' DH</span></td></tr>'+
+    '</table></div></div>'+
+    '<div class="card" style="margin-top:16px"><div class="card-header"><div class="card-icon ci-green">💡</div><div><div class="card-title">Analyse comparative</div></div></div>'+
+    '<p style="margin:8px 0;font-size:14px">• Congélation nécessite <strong style="color:#f87171">'+ratio+'× plus d\'énergie</strong> que refroidissement simple.</p>'+
+    '<p style="margin:8px 0;font-size:14px">• Chaleur latente = <strong style="color:var(--accent4)">'+pct_lat+'%</strong> de l\'énergie totale de congélation.</p>'+
+    '<p style="margin:8px 0;font-size:14px">• Surcoût annuel congélation : <strong style="color:var(--accent5)">+'+(ca2-ca1).toFixed(0)+' DH/an</strong></p>'+
+    '<div style="margin-top:12px">'+
+    '<div style="display:flex;gap:8px;align-items:center;font-size:12px;margin:6px 0"><span style="width:100px;color:var(--accent)">Scénario 1</span><div class="progress-bar-wrap" style="flex:1"><div class="progress-bar pb-blue" style="width:'+(ca1/ca2*100).toFixed(0)+'%"></div></div><span style="color:var(--text-soft)">'+ca1.toFixed(0)+' DH</span></div>'+
+    '<div style="display:flex;gap:8px;align-items:center;font-size:12px;margin:6px 0"><span style="width:100px;color:var(--accent4)">Scénario 2</span><div class="progress-bar-wrap" style="flex:1"><div class="progress-bar pb-orange" style="width:100%"></div></div><span style="color:var(--text-soft)">'+ca2.toFixed(0)+' DH</span></div>'+
+    '</div></div>';
+}
+
+// ===== SENSITIVITY =====
+function analyserSens() {
+  const m=500, Cp_av=3.5, Cp_ap=1.8, Lf=251, Ti=15, Tc=-1.5, Tf=-20;
+  const Q=(m*Cp_av*(Ti-Tc)+m*Lf+m*Cp_ap*(Tc-Tf))/3600;
+  const nb=2, nj=300, px_ref=1.174, COP_ref=2.5;
+  const c_ref=(Q/COP_ref)*px_ref*nb*nj;
+  const COPs=[1.5,2.0,2.5,3.0,3.5,4.0];
+  const prix=[0.780,0.900,1.020,1.174,1.281,1.5];
+
+  let html='<div class="card"><div class="card-header"><div class="card-icon ci-blue">⚙️</div><div><div class="card-title">Effet du COP (prix fixe = '+px_ref+' DH/kWh)</div></div></div>'+
+    '<table><tr><th>COP</th><th>Élec/op (kWh)</th><th>Coût/op (DH)</th><th>Coût annuel (DH)</th><th>Variation</th></tr>';
+  COPs.forEach(c => {
+    const ca=(Q/c)*px_ref*nb*nj;
+    const d=((ca-c_ref)/c_ref*100).toFixed(1);
+    const badge=c===COP_ref?'badge-eq':(ca<c_ref?'badge-down':'badge-up');
+    const lbl=c===COP_ref?'Référence':(d>0?'+'+d+'%':d+'%');
+    const bg=c===COP_ref?'background:rgba(56,189,248,0.08);':'';
+    html+='<tr style="'+bg+'"><td><strong>'+c+'</strong></td><td>'+(Q/c).toFixed(3)+'</td><td>'+((Q/c)*px_ref).toFixed(2)+'</td><td style="color:var(--text)">'+ca.toFixed(0)+'</td><td><span class="badge '+badge+'">'+lbl+'</span></td></tr>';
+  });
+  html+='</table></div>';
+
+  html+='<div class="card"><div class="card-header"><div class="card-icon ci-orange">⚡</div><div><div class="card-title">Effet du tarif ONEE (COP fixe = '+COP_ref+')</div></div></div>'+
+    '<table><tr><th>Tarif (DH/kWh)</th><th>Source</th><th>Coût/op (DH)</th><th>Coût annuel (DH)</th><th>Variation</th></tr>';
+  const tariffNames={0.780:'MT Industrie',0.900:'Tranche 1',1.020:'Tranche 2',1.174:'Tranche 3',1.281:'Tranche 4',1.5:'Hors tranche'};
+  prix.forEach(p => {
+    const ca=(Q/COP_ref)*p*nb*nj;
+    const d=((ca-c_ref)/c_ref*100).toFixed(1);
+    const badge=p===px_ref?'badge-eq':(ca<c_ref?'badge-down':'badge-up');
+    const lbl=p===px_ref?'Référence':(d>0?'+'+d+'%':d+'%');
+    const bg=p===px_ref?'background:rgba(56,189,248,0.08);':'';
+    html+='<tr style="'+bg+'"><td><strong>'+p.toFixed(3)+'</strong></td><td style="color:var(--accent4)">'+( tariffNames[p]||'—')+'</td><td>'+((Q/COP_ref)*p).toFixed(2)+'</td><td style="color:var(--text)">'+ca.toFixed(0)+'</td><td><span class="badge '+badge+'">'+lbl+'</span></td></tr>';
+  });
+  html+='</table></div>';
+
+  html+='<div class="card"><div class="card-header"><div class="card-icon ci-green">📌</div><div><div class="card-title">Interprétation</div></div></div>'+
+    '<p style="font-size:14px;margin:8px 0">• Passer de COP 1.5 → 4.0 divise les coûts par <strong style="color:var(--accent3)">'+((Q/1.5)/(Q/4.0)).toFixed(1)+'</strong>.</p>'+
+    '<p style="font-size:14px;margin:8px 0">• Tarif MT industrie vs Tranche 4 : économie de <strong style="color:var(--accent3)">'+(((Q/COP_ref)*1.281-(Q/COP_ref)*0.780)*nb*nj).toFixed(0)+' DH/an</strong>.</p>'+
+    '<p style="font-size:14px;margin:8px 0">• Recommandation : machine à COP élevé + tarif MT = optimisation maximale.</p></div>';
+
+  document.getElementById('sens_result').innerHTML = html;
+}
+
+// ===== TABS =====
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pane-'+name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ===== START =====
+document.addEventListener('DOMContentLoaded', init);
+</script>
 </body>
 </html>
